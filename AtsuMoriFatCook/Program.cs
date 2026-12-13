@@ -1,4 +1,4 @@
-namespace AtsuMoriFatCook
+﻿namespace AtsuMoriFatCook
 {
     internal static class Program
     {
