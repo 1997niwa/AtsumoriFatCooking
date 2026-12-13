@@ -1,4 +1,4 @@
-using AtsuMoriFatCook.Properties;
+ï»¿using AtsuMoriFatCook.Properties;
 using AtsuMoriFatCook.Recipe;
 using AtsuMoriFatCook.Ingredient;
 
@@ -7,8 +7,8 @@ namespace AtsuMoriFatCook
     public partial class MainForm : Form
     {
         private readonly RecipeList _recipeList;
-        private readonly IngredientList _ingredientList;
-        private readonly Calculator _calculator;
+        private IngredientList _ingredientList;
+        private Calculator _calculator;
         private Label[] labels;
 
         public MainForm()
@@ -19,8 +19,8 @@ namespace AtsuMoriFatCook
             this.Text = Resource.Title;
 
             _recipeList = new RecipeList();
-            _fruitsComboBox.Text = Setting.Default.ƒfƒtƒHƒ‹ƒgƒtƒ‹[ƒc;
-            _ingredientList = new IngredientList(Setting.Default.ƒfƒtƒHƒ‹ƒgƒtƒ‹[ƒc);
+            _fruitsComboBox.Text = Setting.Default.ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ãƒ«ãƒ¼ãƒ„;
+            _ingredientList = new IngredientList(Setting.Default.ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ãƒ«ãƒ¼ãƒ„);
             _calculator = new Calculator(_recipeList, _ingredientList);
 
             DisplayRecipePanel();
@@ -29,23 +29,29 @@ namespace AtsuMoriFatCook
 
         private void DisplayRecipePanel()
         {
-            TableLayoutRowStyleCollection rowStyles = _recipePanel.RowStyles;
-            foreach (RowStyle rowStyle in rowStyles)
+            int recipeCount = _recipeList.RecipeItems.Count;
+            _recipePanel.RowCount = recipeCount;
+            while (_recipePanel.RowStyles.Count < recipeCount)
             {
-                if (rowStyle.SizeType == SizeType.Absolute) rowStyle.Height = 33;
+                _recipePanel.RowStyles.Add(new RowStyle());
+            }
+            for (int i = 0; i < _recipePanel.RowStyles.Count; i++)
+            {
+                _recipePanel.RowStyles[i].SizeType = SizeType.Absolute;
+                _recipePanel.RowStyles[i].Height = 25F;
             }
 
             for (int i = 0; i < _recipeList.RecipeItems.Count; i++)
             {
-                // ¶—ñ‚Éƒ`ƒFƒbƒNƒ{ƒbƒNƒX
+                // å·¦åˆ—ã«ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹
                 CheckBox cb = new CheckBox();
-                cb.Text = "";  // ƒ`ƒFƒbƒNƒ{ƒbƒNƒX‚ÌƒeƒLƒXƒg‚Í‹ó‚É‚µ‚Ä¶’[‚É”z’u‚Ì‚İ
-                cb.CheckAlign = ContentAlignment.MiddleLeft;   // ƒ`ƒFƒbƒNƒ}[ƒN‚ğ¶Šñ‚¹
-                cb.Dock = DockStyle.Fill;   // ƒZƒ‹‚ÉƒtƒBƒbƒg‚³‚¹‚é
+                cb.Text = "";  // ãƒã‚§ãƒƒã‚¯ãƒœãƒƒã‚¯ã‚¹ã®ãƒ†ã‚­ã‚¹ãƒˆã¯ç©ºã«ã—ã¦å·¦ç«¯ã«é…ç½®ã®ã¿
+                cb.CheckAlign = ContentAlignment.MiddleLeft;   // ãƒã‚§ãƒƒã‚¯ãƒãƒ¼ã‚¯ã‚’å·¦å¯„ã›
+                cb.Dock = DockStyle.Fill;   // ã‚»ãƒ«ã«ãƒ•ã‚£ãƒƒãƒˆã•ã›ã‚‹
                 if ((int)Setting.Default[_recipeList.RecipeItems[i].Name] == 1) cb.CheckState = CheckState.Checked;
                 _recipePanel.Controls.Add(cb, 0, i);
 
-                // ‰E—ñ‚ÉƒeƒLƒXƒgƒ‰ƒxƒ‹‚È‚Ç
+                // å³åˆ—ã«ãƒ†ã‚­ã‚¹ãƒˆãƒ©ãƒ™ãƒ«ãªã©
                 Label lbl = new Label();
                 lbl.Size = new Size(150, 25);
                 lbl.Text = _recipeList.RecipeItems[i].Name;
@@ -56,10 +62,23 @@ namespace AtsuMoriFatCook
 
         private void DisplayAddedValuePanel()
         {
-            TableLayoutRowStyleCollection rowStyles = _addedValuePanel.RowStyles;
-            foreach (RowStyle rowStyle in rowStyles)
+            int ingredientCount = _ingredientList.IngredientItems.Count;
+
+            _addedValuePanel.SuspendLayout();
+            _addedValuePanel.Controls.Clear();
+            _addedValuePanel.RowStyles.Clear();
+            _addedValuePanel.RowCount = 0;
+
+            _addedValuePanel.AutoScroll = true;
+            _addedValuePanel.RowCount = ingredientCount;
+            while (_addedValuePanel.RowStyles.Count < ingredientCount)
             {
-                if (rowStyle.SizeType == SizeType.Absolute) rowStyle.Height = 18.5f;
+                _addedValuePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
+            }
+            for (int i = 0; i < _addedValuePanel.RowStyles.Count; i++)
+            {
+                _addedValuePanel.RowStyles[i].SizeType = SizeType.Absolute;
+                _addedValuePanel.RowStyles[i].Height = 25F;
             }
 
             TableLayoutColumnStyleCollection columnStyles = _addedValuePanel.ColumnStyles;
@@ -68,28 +87,29 @@ namespace AtsuMoriFatCook
                 if (columnStyle.SizeType == SizeType.Absolute) columnStyle.Width = 100;
             }
 
-            var values = (IngredientEnum[])Enum.GetValues(typeof(IngredientEnum));
-            for (int i = 0; i < _ingredientList.IngredientItems.Count; i++)
+            for (int i = 0; i < ingredientCount; i++)
             {
                 Label lbl = new Label();
-                lbl.Text = _ingredientList.GetIngredientName(values[i]);
+                lbl.Text = _ingredientList.GetIngredientName(_ingredientList.IngredientItems[i].Name);
                 lbl.Dock = DockStyle.Fill;
                 lbl.TextAlign = ContentAlignment.TopLeft;
-                lbl.Height = 18;
+                lbl.Height = 25;
                 _addedValuePanel.Controls.Add(lbl, 0, i);
             }
 
-            labels = new Label[_ingredientList.IngredientItems.Count];
-            for (int i = 0; i < _ingredientList.IngredientItems.Count; i++)
+            labels = new Label[ingredientCount];
+            for (int i = 0; i < ingredientCount; i++)
             {
                 Label lbl = new Label();
                 lbl.Text = "";
                 lbl.Dock = DockStyle.Fill;
                 lbl.TextAlign = ContentAlignment.TopLeft;
-                lbl.Height = 18;
+                lbl.Height = 25;
                 _addedValuePanel.Controls.Add(lbl, 1, i);
                 labels[i] = lbl;
             }
+
+            _addedValuePanel.ResumeLayout();
         }
 
         private void MainForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -101,17 +121,24 @@ namespace AtsuMoriFatCook
         {
             SaveDisplayParameters();
 
+            _ingredientList = new IngredientList(_fruitsComboBox.Text);
+            _calculator = new Calculator(_recipeList, _ingredientList);
+            UpdateAddedValueLabels();
+        }
+
+        private void UpdateAddedValueLabels()
+        {
             int[] values = _calculator.CalculateAllAddedRecipe();
             for (int i = 0; i < _ingredientList.IngredientItems.Count; i++)
             {
-                if (values[i] ==999) labels[i].Text = "‚»‚Ì‚Ü‚Ü”„‚è‚Ü‚µ‚å‚¤";
+                if (values[i] == 999) labels[i].Text = "ãã®ã¾ã¾å£²ã‚Šã¾ã—ã‚‡ã†";
                 else labels[i].Text = _recipeList.RecipeItems[values[i]].Name;
             }
         }
 
         private void SaveDisplayParameters()
         {
-            Setting.Default.ƒfƒtƒHƒ‹ƒgƒtƒ‹[ƒc = _fruitsComboBox.Text;
+            Setting.Default.ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆãƒ•ãƒ«ãƒ¼ãƒ„ = _fruitsComboBox.Text;
             for (int i = 0; i < _recipeList.RecipeItems.Count; i++)
             {
                 Setting.Default[_recipeList.RecipeItems[i].Name] = ((CheckBox)_recipePanel.GetControlFromPosition(0, i)).Checked ? 1 : 0;
