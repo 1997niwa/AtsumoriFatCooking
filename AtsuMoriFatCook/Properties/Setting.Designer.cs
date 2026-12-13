@@ -1250,12 +1250,12 @@ namespace AtsuMoriFatCook.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("リンゴ")]
-        public string デフォルトフルーツ {
+        public string DefaultFruit {
             get {
-                return ((string)(this["デフォルトフルーツ"]));
+                return ((string)(this["DefaultFruit"]));
             }
             set {
-                this["デフォルトフルーツ"] = value;
+                this["DefaultFruit"] = value;
             }
         }
         

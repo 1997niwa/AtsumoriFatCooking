@@ -19,8 +19,8 @@ namespace AtsuMoriFatCook
             this.Text = Resource.Title;
 
             _recipeList = new RecipeList();
-            _fruitsComboBox.Text = Setting.Default.デフォルトフルーツ;
-            _ingredientList = new IngredientList(Setting.Default.デフォルトフルーツ);
+            _fruitsComboBox.Text = Setting.Default.DefaultFruit;
+            _ingredientList = new IngredientList(Setting.Default.DefaultFruit);
             _calculator = new Calculator(_recipeList, _ingredientList);
 
             DisplayRecipePanel();
@@ -138,7 +138,7 @@ namespace AtsuMoriFatCook
 
         private void SaveDisplayParameters()
         {
-            Setting.Default.デフォルトフルーツ = _fruitsComboBox.Text;
+            Setting.Default.DefaultFruit = _fruitsComboBox.Text;
             for (int i = 0; i < _recipeList.RecipeItems.Count; i++)
             {
                 Setting.Default[_recipeList.RecipeItems[i].Name] = ((CheckBox)_recipePanel.GetControlFromPosition(0, i)).Checked ? 1 : 0;
