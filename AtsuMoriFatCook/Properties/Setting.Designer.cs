@@ -110,18 +110,6 @@ namespace AtsuMoriFatCook.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("0")]
-        public int こくとう {
-            get {
-                return ((int)(this["こくとう"]));
-            }
-            set {
-                this["こくとう"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public int ココナッツオイル {
             get {
                 return ((int)(this["ココナッツオイル"]));
@@ -1268,6 +1256,378 @@ namespace AtsuMoriFatCook.Properties {
             }
             set {
                 this["デフォルトフルーツ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int アジのフライ {
+            get {
+                return ((int)(this["アジのフライ"]));
+            }
+            set {
+                this["アジのフライ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int アンチョビのアヒージョ {
+            get {
+                return ((int)(this["アンチョビのアヒージョ"]));
+            }
+            set {
+                this["アンチョビのアヒージョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int イカスミカレー {
+            get {
+                return ((int)(this["イカスミカレー"]));
+            }
+            set {
+                this["イカスミカレー"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int いかすみパスタ {
+            get {
+                return ((int)(this["いかすみパスタ"]));
+            }
+            set {
+                this["いかすみパスタ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int イシダイのカルパッチョ {
+            get {
+                return ((int)(this["イシダイのカルパッチョ"]));
+            }
+            set {
+                this["イシダイのカルパッチョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int オイルサーディン {
+            get {
+                return ((int)(this["オイルサーディン"]));
+            }
+            set {
+                this["オイルサーディン"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int カジキのカルパッチョ {
+            get {
+                return ((int)(this["カジキのカルパッチョ"]));
+            }
+            set {
+                this["カジキのカルパッチョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int カレイのにつけ {
+            get {
+                return ((int)(this["カレイのにつけ"]));
+            }
+            set {
+                this["カレイのにつけ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int サーモンのカルパッチョ {
+            get {
+                return ((int)(this["サーモンのカルパッチョ"]));
+            }
+            set {
+                this["サーモンのカルパッチョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int サーモンのベーグルサンド {
+            get {
+                return ((int)(this["サーモンのベーグルサンド"]));
+            }
+            set {
+                this["サーモンのベーグルサンド"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int サーモンサンド {
+            get {
+                return ((int)(this["サーモンサンド"]));
+            }
+            set {
+                this["サーモンサンド"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int シーフードのアヒージョ {
+            get {
+                return ((int)(this["シーフードのアヒージョ"]));
+            }
+            set {
+                this["シーフードのアヒージョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int シーフードサラダ {
+            get {
+                return ((int)(this["シーフードサラダ"]));
+            }
+            set {
+                this["シーフードサラダ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int スズキのこうそうやき {
+            get {
+                return ((int)(this["スズキのこうそうやき"]));
+            }
+            set {
+                this["スズキのこうそうやき"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int スズキのパイ {
+            get {
+                return ((int)(this["スズキのパイ"]));
+            }
+            set {
+                this["スズキのパイ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int タイのアクアパッツァ {
+            get {
+                return ((int)(this["タイのアクアパッツァ"]));
+            }
+            set {
+                this["タイのアクアパッツァ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int ヒラメのソテー {
+            get {
+                return ((int)(this["ヒラメのソテー"]));
+            }
+            set {
+                this["ヒラメのソテー"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int ヒラメのムニエル {
+            get {
+                return ((int)(this["ヒラメのムニエル"]));
+            }
+            set {
+                this["ヒラメのムニエル"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int ポキ {
+            get {
+                return ((int)(this["ポキ"]));
+            }
+            set {
+                this["ポキ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコカレー {
+            get {
+                return ((int)(this["キノコカレー"]));
+            }
+            set {
+                this["キノコカレー"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコのアヒージョ {
+            get {
+                return ((int)(this["キノコのアヒージョ"]));
+            }
+            set {
+                this["キノコのアヒージョ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコのサラダ {
+            get {
+                return ((int)(this["キノコのサラダ"]));
+            }
+            set {
+                this["キノコのサラダ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコのポタージュ {
+            get {
+                return ((int)(this["キノコのポタージュ"]));
+            }
+            set {
+                this["キノコのポタージュ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコのピザ {
+            get {
+                return ((int)(this["キノコのピザ"]));
+            }
+            set {
+                this["キノコのピザ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int キノコのクレープ {
+            get {
+                return ((int)(this["キノコのクレープ"]));
+            }
+            set {
+                this["キノコのクレープ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int なめたけ {
+            get {
+                return ((int)(this["なめたけ"]));
+            }
+            set {
+                this["なめたけ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int たけのこスープ {
+            get {
+                return ((int)(this["たけのこスープ"]));
+            }
+            set {
+                this["たけのこスープ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int たけのこのみずに {
+            get {
+                return ((int)(this["たけのこのみずに"]));
+            }
+            set {
+                this["たけのこのみずに"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int クラムチャウダー {
+            get {
+                return ((int)(this["クラムチャウダー"]));
+            }
+            set {
+                this["クラムチャウダー"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int シーフードピザ {
+            get {
+                return ((int)(this["シーフードピザ"]));
+            }
+            set {
+                this["シーフードピザ"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int ホタテのカルパッチョ {
+            get {
+                return ((int)(this["ホタテのカルパッチョ"]));
+            }
+            set {
+                this["ホタテのカルパッチョ"] = value;
             }
         }
     }

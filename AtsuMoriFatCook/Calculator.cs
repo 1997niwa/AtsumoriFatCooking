@@ -13,17 +13,15 @@ namespace AtsuMoriFatCook
         {
             _recipeList = recipeList;
             _ingredientList = ingredientList;
-
         }
 
         internal int[] CalculateAllAddedRecipe()
         {
             int[] addedRecipes = new int[_ingredientList.IngredientItems.Count];
-            var values = (IngredientEnum[])Enum.GetValues(typeof(IngredientEnum));
 
             for (int i = 0; i < _ingredientList.IngredientItems.Count; i++)
             {
-                addedRecipes[i]= CalculateAddedRecipe(values[i]);
+                addedRecipes[i] = CalculateAddedRecipe(_ingredientList.IngredientItems[i].Name);
             }
             return addedRecipes;
         }
@@ -331,26 +329,36 @@ namespace AtsuMoriFatCook
                 return candidateRecipe;
             }
 
-            throw new ArgumentException("Invalid ingredient", nameof(ingredient));
+            int addedValueForExtraIngredient = 0;
+            int candidateRecipeForExtraIngredient = 999;
+
+            for (int i = 0; i < _recipeList.RecipeItems.Count; i++)
+            {
+                if (_recipeList.RecipeItems[i].GetCount(ingredient) != 0 && (int)Setting.Default[_recipeList.RecipeItems[i].Name] == 1)
+                {
+                    int addedValueOfTheRecipe = CalculateAddedValue(i);
+                    if (addedValueForExtraIngredient < addedValueOfTheRecipe)
+                    {
+                        addedValueForExtraIngredient = addedValueOfTheRecipe;
+                        candidateRecipeForExtraIngredient = i;
+                    }
+                }
+            }
+            return candidateRecipeForExtraIngredient;
         }
 
         private int CalculateAddedValue(int number)
         {
-            return _recipeList.RecipeItems[number].Flour * _ingredientList.IngredientItems[0].Price
-                    + _recipeList.RecipeItems[number].WholeWheatFlour * _ingredientList.IngredientItems[1].Price
-                    + _recipeList.RecipeItems[number].Sugar * _ingredientList.IngredientItems[2].Price
-                    + _recipeList.RecipeItems[number].BrownSugar * _ingredientList.IngredientItems[3].Price
-                    + _recipeList.RecipeItems[number].TomatoPuree * _ingredientList.IngredientItems[4].Price
-                    + _recipeList.RecipeItems[number].Potato * _ingredientList.IngredientItems[5].Price
-                    + _recipeList.RecipeItems[number].Carrot * _ingredientList.IngredientItems[6].Price
-                    + _recipeList.RecipeItems[number].Tomato * _ingredientList.IngredientItems[7].Price
-                    + _recipeList.RecipeItems[number].Pumpkin * _ingredientList.IngredientItems[8].Price
-                    + _recipeList.RecipeItems[number].Apple * _ingredientList.IngredientItems[9].Price
-                    + _recipeList.RecipeItems[number].Orange * _ingredientList.IngredientItems[10].Price
-                    + _recipeList.RecipeItems[number].Pear * _ingredientList.IngredientItems[11].Price
-                    + _recipeList.RecipeItems[number].Peach * _ingredientList.IngredientItems[12].Price
-                    + _recipeList.RecipeItems[number].Cherry * _ingredientList.IngredientItems[13].Price
-                    + _recipeList.RecipeItems[number].Coconut * _ingredientList.IngredientItems[14].Price;
+            RecipeModel recipe = _recipeList.RecipeItems[number];
+            int ingredientCost = 0;
+
+            for (int i = 0; i < _ingredientList.IngredientItems.Count; i++)
+            {
+                IngredientModel ingredient = _ingredientList.IngredientItems[i];
+                ingredientCost += recipe.GetCount(ingredient.Name) * ingredient.Price;
+            }
+
+            return recipe.Price - ingredientCost;
         }
     }
 }
